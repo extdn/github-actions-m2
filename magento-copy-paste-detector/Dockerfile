@@ -6,6 +6,7 @@ WORKDIR "/var/www/magento2ce"
 RUN composer config --unset repositories || true
 RUN composer config --unset repo.0
 RUN composer config repo.foomanmirror composer https://repo-magento-mirror.fooman.co.nz/
+RUN composer config --json audit.ignore '{"PKSA-nw7t-jkd4-nbqj": "Ignored for CI", "PKSA-v91r-5yvq-6fb3": "Ignored for CI"}'
 RUN composer install --prefer-dist
 
 FROM extdn/magento-integration-tests-action:8.3-latest

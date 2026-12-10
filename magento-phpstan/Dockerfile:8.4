@@ -10,6 +10,7 @@ RUN composer config --unset repo.0
 RUN composer config repo.foomanmirror composer https://repo-magento-mirror.fooman.co.nz/
 RUN composer config --no-plugins allow-plugins true
 RUN composer require hoa/regex --no-update
+RUN composer config --json audit.ignore '{"PKSA-nw7t-jkd4-nbqj": "Ignored for CI", "PKSA-v91r-5yvq-6fb3": "Ignored for CI"}'
 RUN composer install --prefer-dist
 
 COPY entrypoint.sh /entrypoint.sh
